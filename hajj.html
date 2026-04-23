@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajj — The Heavenly Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-50: #f0f9ff;
+            --sky-100: #e0f2fe;
+            --sky-200: #bae6fd;
+            --sky-800: #075985;
+            --sky-900: #0c4a6e;
+            --sky-950: #082f49;
+            --gold: #D4AF37;
+            --gold-light: #f0e6b8;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--sky-50);
+            color: var(--sky-950);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ethereal Background Animation */
+        .ethereal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%);
+        }
+
+        .ethereal-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(186, 230, 253, 0.4) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 20%, rgba(224, 242, 254, 0.5) 0%, transparent 40%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-2%, 2%) scale(1.02); }
+            66% { transform: translate(2%, -1%) scale(0.98); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(240, 249, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .nav-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.5rem;
+            color: var(--sky-900);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--sky-800);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Section Base */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Typography */
+        .serif {
+            font-family: 'Instrument Serif', serif;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+
+        .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Glass Card */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2rem;
+            box-shadow: 0 8px 32px rgba(12, 74, 110, 0.08), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        /* Intro Section */
+        #intro {
+            text-align: center;
+        }
+
+        #intro .label {
+            font-size: 1.1rem;
+            letter-spacing: 0.5em;
+        }
+
+        #intro h1 {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.85;
+            color: var(--sky-950);
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 20px rgba(12, 74, 110, 0.1);
+        }
+
+        .verse-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .verse-arabic {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--gold);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .verse-english {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic;
+            color: var(--sky-900);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .verse-ref {
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--sky-800);
+            opacity: 0.6;
+        }
+
+        /* Significance Section */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .split-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            line-height: 0.9;
+            color: var(--sky-900);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: var(--sky-800);
+            opacity: 0.8;
+            max-width: 600px;
+        }
+
+        .condition-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .condition-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(12, 74, 110, 0.1);
+        }
+
+        .condition-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .condition-text h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.75rem;
+            color: var(--sky-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .condition-text p {
+            font-size: 1rem;
+            color: var(--sky-800);
+            opacity: 0.7;
+        }
+
+        .aim-card {
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            height: calc(33.333% - 1rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .aim-card h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.5rem;
+            color: var(--sky-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .aim-card p {
+            font-size: 1.15rem;
+            color: var(--sky-800);
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        /* Rituals Grid */
+        .rituals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ritual-card {
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 1px solid var(--sky-100);
+            background: rgba(240, 249, 255, 0.6);
+            backdrop-filter: blur(12px);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .ritual-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(12, 74, 110, 0.12);
+        }
+
+        .ritual-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-200) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ritual-image::after {
+            content: attr(data-number);
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--sky-900);
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .ritual-image .placeholder-icon {
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .ritual-content {
+            padding: 2rem;
+        }
+
+        .ritual-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.75rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .ritual-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            color: var(--sky-900);
+            margin-bottom: 1rem;
+        }
+
+        .ritual-desc {
+            font-size: 1rem;
+            color: var(--sky-800);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 4rem auto 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), var(--sky-200), var(--gold));
+            transform: translateX(-50%);
+            opacity: 0.4;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 2rem;
+            }
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 5rem;
+                padding-right: 1rem;
+            }
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-dot {
+                left: 2rem;
+            }
+        }
+
+        .timeline-content {
+            max-width: 400px;
+            padding: 2rem;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.5rem;
+            color: var(--sky-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            color: var(--sky-800);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Arafah Section */
+        #arafah {
+            text-align: center;
+        }
+
+        #arafah .arabic-display {
+            font-size: clamp(4rem, 10vw, 10rem);
+            color: var(--gold);
+            line-height: 1;
+            margin: 2rem 0;
+            text-shadow: 0 4px 30px rgba(212, 175, 55, 0.25);
+            position: relative;
+            display: inline-block;
+        }
+
+        #arafah .arabic-display::after {
+            content: '';
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        #arafah h2 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            color: var(--sky-900);
+            margin-bottom: 2rem;
+        }
+
+        #arafah p {
+            font-size: 1.5rem;
+            color: var(--sky-800);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-color: var(--sky-900);
+            opacity: 0.15;
+        }
+
+        .corner-decoration.tl { top: 3rem; left: 3rem; border-top: 2px solid; border-left: 2px solid; }
+        .corner-decoration.tr { top: 3rem; right: 3rem; border-top: 2px solid; border-right: 2px solid; }
+        .corner-decoration.bl { bottom: 3rem; left: 3rem; border-bottom: 2px solid; border-left: 2px solid; }
+        .corner-decoration.br { bottom: 3rem; right: 3rem; border-bottom: 2px solid; border-right: 2px solid; }
+
+        /* Sacrifice Section */
+        #sacrifice .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        @media (max-width: 968px) {
+            #sacrifice .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sacrifice-text .accent-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            color: var(--gold);
+        }
+
+        .sacrifice-text .accent-line .line {
+            width: 3rem;
+            height: 2px;
+            background: currentColor;
+        }
+
+        .sacrifice-text h2 {
+            font-size: clamp(3.5rem, 5vw, 6rem);
+            line-height: 0.9;
+            color: var(--sky-900);
+            margin-bottom: 2rem;
+        }
+
+        .sacrifice-text p {
+            font-size: 1.35rem;
+            color: var(--sky-800);
+            opacity: 0.85;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .sacrifice-visual {
+            height: 500px;
+            background: linear-gradient(135deg, var(--sky-100), var(--sky-200));
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sacrifice-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, var(--sky-50), transparent 60%);
+        }
+
+        /* Prophetic Section */
+        .prophetic-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 968px) {
+            .prophetic-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .prophetic-quote {
+            border-left: 4px solid var(--gold);
+            padding-left: 2rem;
+            margin: 3rem 0;
+        }
+
+        .prophetic-quote .arabic {
+            font-size: 2.5rem;
+            color: var(--sky-950);
+            margin-bottom: 0.5rem;
+        }
+
+        .prophetic-quote .translation {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.75rem;
+            font-style: italic;
+            color: var(--sky-800);
+            opacity: 0.85;
+        }
+
+        .prophetic-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .point-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            color: var(--sky-900);
+        }
+
+        .point-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Reward Section */
+        #reward {
+            text-align: center;
+            position: relative;
+        }
+
+        #reward .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+            filter: blur(60px);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        #reward .arabic {
+            font-size: clamp(3rem, 6vw, 5rem);
+            color: var(--gold);
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        #reward .divider {
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--sky-900), transparent);
+            margin: 2rem auto;
+            opacity: 0.3;
+        }
+
+        #reward h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--sky-900);
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.2;
+            position: relative;
+            z-index: 2;
+        }
+
+        #reward .ref {
+            font-size: 1rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--sky-800);
+            opacity: 0.5;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--sky-800);
+            opacity: 0.5;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="ethereal-bg"></div>
+
+    <nav>
+        <div class="nav-logo">Hajj</div>
+        <ul class="nav-links">
+            <li><a href="#intro">Intro</a></li>
+            <li><a href="#significance">Significance</a></li>
+            <li><a href="#rituals">Rituals</a></li>
+            <li><a href="#timeline">Days</a></li>
+            <li><a href="#arafah">Arafah</a></li>
+            <li><a href="#sacrifice">Sacrifice</a></li>
+            <li><a href="#prophetic">Prophet</a></li>
+            <li><a href="#reward">Reward</a></li>
+        </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section id="intro">
+        <div class="container">
+            <div class="reveal">
+                <p class="label">The Fifth Pillar of Islam</p>
+                <h1 class="serif">Hajj</h1>
+            </div>
+            <div class="glass verse-card reveal">
+                <p class="arabic verse-arabic">وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ يَأْتِينَ مِن كُلِّ فَجٍّ عَمِيقٍ</p>
+                <div style="width: 64px; height: 1px; background: currentColor; opacity: 0.3; margin: 1.5rem auto;"></div>
+                <p class="verse-english">"And proclaim to the people the Hajj. They will come to you on foot and on every lean camel; they will come from every distant pass."</p>
+                <p class="verse-ref">Qur'an 22:27</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Significance -->
+    <section id="significance">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="label">Obligation</p>
+                <h2 class="serif">Significance &<br>Obligation</h2>
+                <p>Hajj is obligatory once in a lifetime upon every Muslim who meets these five conditions.</p>
+            </div>
+
+            <div class="split-layout">
+                <div class="conditions reveal">
+                    <p class="label" style="margin-bottom: 1.5rem;">The 5 Conditions</p>
+
+                    <div class="glass condition-card">
+                        <div class="condition-icon">☪</div>
+                        <div class="condition-text">
+                            <h3>Islam</h3>
+                            <p>Must be a Muslim.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass condition-card">
+                        <div class="condition-icon">◈</div>
+                        <div class="condition-text">
+                            <h3>Sanity</h3>
+                            <p>Must be of sound mind.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass condition-card">
+                        <div class="condition-icon">◎</div>
+                        <div class="condition-text">
+                            <h3>Maturity</h3>
+                            <p>Must have reached the age of puberty.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass condition-card">
+                        <div class="condition-icon">✦</div>
+                        <div class="condition-text">
+                            <h3>Freedom</h3>
+                            <p>Must be a free person.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass condition-card">
+                        <div class="condition-icon">◉</div>
+                        <div class="condition-text">
+                            <h3>Capability</h3>
+                            <p>Istita'ah: Physical and financial ability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aims reveal">
+                    <p class="label" style="margin-bottom: 1.5rem;">The Aims of Hajj</p>
+
+                    <div class="glass aim-card">
+                        <h3>Tawhid</h3>
+                        <p>Absolute devotion to Allah.</p>
+                    </div>
+
+                    <div class="glass aim-card">
+                        <h3>Unity</h3>
+                        <p>Millions gathering regardless of race or status.</p>
+                    </div>
+
+                    <div class="glass aim-card">
+                        <h3>Forgiveness</h3>
+                        <p>A profound spiritual rebirth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rituals -->
+    <section id="rituals">
+        <div class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <p class="label">The Essential Rituals</p>
+                <h2 class="serif">The Pillars of Hajj</h2>
+            </div>
+
+            <div class="rituals-grid">
+                <div class="ritual-card reveal">
+                    <div class="ritual-image" data-number="01">
+                        <div class="placeholder-icon">✦</div>
+                    </div>
+                    <div class="ritual-content">
+                        <p class="ritual-arabic">الإحرام</p>
+                        <h3 class="ritual-title">Ihram</h3>
+                        <p class="ritual-desc">Entering the state of spiritual purity and consecration at the Miqat, wearing specific white garments.</p>
+                    </div>
+                </div>
+
+                <div class="ritual-card reveal">
+                    <div class="ritual-image" data-number="02">
+                        <div class="placeholder-icon">✦</div>
+                    </div>
+                    <div class="ritual-content">
+                        <p class="ritual-arabic">الوقوف بعرفة</p>
+                        <h3 class="ritual-title">Wuquf</h3>
+                        <p class="ritual-desc">Standing on the plain of 'Arafah on the 9th of Dhul Hijjah. The most critical pillar.</p>
+                    </div>
+                </div>
+
+                <div class="ritual-card reveal">
+                    <div class="ritual-image" data-number="03">
+                        <div class="placeholder-icon">✦</div>
+                    </div>
+                    <div class="ritual-content">
+                        <p class="ritual-arabic">طواف الإفاضة</p>
+                        <h3 class="ritual-title">Tawaf</h3>
+                        <p class="ritual-desc">Circumambulating the Kaaba seven times after returning from Muzdalifah and Mina.</p>
+                    </div>
+                </div>
+
+                <div class="ritual-card reveal">
+                    <div class="ritual-image" data-number="04">
+                        <div class="placeholder-icon">✦</div>
+                    </div>
+                    <div class="ritual-content">
+                        <p class="ritual-arabic">السعي</p>
+                        <h3 class="ritual-title">Sa'i</h3>
+                        <p class="ritual-desc">Walking seven times between the hills of Safa and Marwa, following the footsteps of Hajar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline">
+        <div class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <p class="label">8th to 13th of Dhul Hijjah</p>
+                <h2 class="serif">The Journey<br>of Days</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass timeline-content">
+                        <div class="timeline-meta">
+                            <span>⛺</span>
+                            <span>8th Dhul Hijjah</span>
+                        </div>
+                        <h3>Day of Tarwiyah</h3>
+                        <div class="timeline-meta" style="color: var(--sky-800); opacity: 0.7;">
+                            <span>📍</span>
+                            <span>Mina</span>
+                        </div>
+                        <p>Pilgrims enter Ihram and proceed to the tent city of Mina, spending the day and night in prayer and preparation.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass timeline-content">
+                        <div class="timeline-meta">
+                            <span>☀</span>
+                            <span>9th Dhul Hijjah</span>
+                        </div>
+                        <h3>Day of 'Arafah</h3>
+                        <div class="timeline-meta" style="color: var(--sky-800); opacity: 0.7;">
+                            <span>📍</span>
+                            <span>Arafah & Muzdalifah</span>
+                        </div>
+                        <p>The climax of Hajj. Pilgrims stand on the plain of Arafah seeking forgiveness, then move to Muzdalifah after sunset to collect pebbles.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass timeline-content">
+                        <div class="timeline-meta">
+                            <span>✂</span>
+                            <span>10th Dhul Hijjah</span>
+                        </div>
+                        <h3>Yawm al-Nahr</h3>
+                        <div class="timeline-meta" style="color: var(--sky-800); opacity: 0.7;">
+                            <span>📍</span>
+                            <span>Mina & Makkah</span>
+                        </div>
+                        <p>The Day of Sacrifice. Stoning the largest pillar (Jamarat al-Aqabah), offering the sacrifice, shaving the head, and performing Tawaf al-Ifadah.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass timeline-content">
+                        <div class="timeline-meta">
+                            <span>◉</span>
+                            <span>11th–13th Dhul Hijjah</span>
+                        </div>
+                        <h3>Ayyam al-Tashreeq</h3>
+                        <div class="timeline-meta" style="color: var(--sky-800); opacity: 0.7;">
+                            <span>📍</span>
+                            <span>Mina</span>
+                        </div>
+                        <p>Staying in Mina, stoning all three pillars each day, followed by the Farewell Tawaf (Wada') before departing Makkah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arafah -->
+    <section id="arafah">
+        <div class="corner-decoration tl"></div>
+        <div class="corner-decoration tr"></div>
+        <div class="corner-decoration bl"></div>
+        <div class="corner-decoration br"></div>
+
+        <div class="container">
+            <div class="reveal">
+                <p class="label" style="letter-spacing: 0.5em;">Chapter Five</p>
+                <p class="arabic arabic-display">عَرَفَة</p>
+                <div style="width: 96px; height: 1px; background: currentColor; opacity: 0.3; margin: 2rem auto;"></div>
+                <h2 class="serif">The Climax</h2>
+                <p>The Day of 'Arafah is the pinnacle of Hajj. It is here, on this blessed plain, that sins are forgiven, souls are purified, and the mercy of Allah descends upon millions of believers united in devotion.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sacrifice -->
+    <section id="sacrifice">
+        <div class="container">
+            <div class="sacrifice-text reveal">
+                <div class="accent-line">
+                    <div class="line"></div>
+                    <span class="label" style="margin: 0;">The Tenth Day</span>
+                </div>
+                <h2 class="serif">Yawm<br>al-Nahr</h2>
+                <p>The Day of Sacrifice commemorates the ultimate act of submission by Prophet Ibrahim (AS) and his son Ismail (AS). Pilgrims stone the Jamarat, offer their sacrifice, shave their heads, and perform Tawaf al-Ifadah — marking their spiritual rebirth.</p>
+            </div>
+            <div class="sacrifice-visual reveal">
+                <div style="font-size: 6rem; opacity: 0.2;">✦</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prophetic -->
+    <section id="prophetic">
+        <div class="container">
+            <div class="prophetic-layout">
+                <div class="reveal">
+                    <p class="label">Hajjat al-Wada' (10 AH)</p>
+                    <h2 class="serif" style="font-size: clamp(3rem, 5vw, 5rem); line-height: 0.9; margin-bottom: 2rem;">The Farewell<br>Hajj</h2>
+
+                    <div class="prophetic-quote">
+                        <p class="arabic">خُذُوا عَنِّي مَنَاسِكَكُمْ</p>
+                        <p class="translation">"Take your rituals from me."</p>
+                    </div>
+                </div>
+
+                <div class="glass reveal" style="padding: 3rem;">
+                    <p style="font-size: 1.25rem; line-height: 1.8; color: var(--sky-800); margin-bottom: 2rem;">
+                        In the 10th year of Hijrah, the Prophet ﷺ performed his only Hajj. During this journey, he delivered the profound Farewell Sermon on the mount of 'Arafah, establishing universal human rights, sanctity of life and property, abolishing usury, and declaring the equality of all humanity.
+                    </p>
+
+                    <div style="width: 64px; height: 1px; background: var(--gold); margin-bottom: 2rem;"></div>
+
+                    <div class="prophetic-points">
+                        <div class="point-item">
+                            <div class="point-dot"></div>
+                            <span>Equality of all mankind</span>
+                        </div>
+                        <div class="point-item">
+                            <div class="point-dot"></div>
+                            <span>Sanctity of life & property</span>
+                        </div>
+                        <div class="point-item">
+                            <div class="point-dot"></div>
+                            <span>Women's rights & honor</span>
+                        </div>
+                        <div class="point-item">
+                            <div class="point-dot"></div>
+                            <span>Abolition of Riba (usury)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reward -->
+    <section id="reward">
+        <div class="glow"></div>
+        <div class="container">
+            <div class="reveal">
+                <p class="arabic" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+                    مَنْ حَجَّ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ
+                </p>
+            </div>
+            <div class="divider reveal"></div>
+            <div class="reveal">
+                <h2 class="serif">Whoever performs Hajj without any obscenity or transgression, returns as pure as the day his mother gave birth to him.</h2>
+                <p class="ref">Sahih al-Bukhari & Muslim</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Hajj — The Heavenly Journey &nbsp;·&nbsp; Presentation crafted with reverence</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
